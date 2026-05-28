@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>So'Country — Fit&Fun</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --marron:#2C1810;
+    --marron2:#4A2C1A;
+    --marron3:#6B3F2A;
+    --turquoise:#00BFA6;
+    --turquoise2:#00D4B8;
+    --creme:#F5EDE3;
+    --creme2:#E8D5C0;
+    --blanc:#FFFFFF;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;background:var(--marron);color:var(--blanc);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:1.2rem 5%;display:flex;justify-content:space-between;align-items:center;transition:background .4s}
+  nav.scrolled{background:rgba(44,24,16,.95);backdrop-filter:blur(8px)}
+  .logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:3px;color:var(--turquoise)}
+  .logo span{color:var(--creme)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:var(--creme2);text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:color .3s}
+  .nav-links a:hover{color:var(--turquoise)}
+  .nav-cta{background:var(--turquoise);color:var(--marron);padding:.5rem 1.4rem;border-radius:50px;font-weight:700;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all .3s}
+  .nav-cta:hover{background:var(--turquoise2);transform:scale(1.05)}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--marron) 0%,var(--marron2) 60%,#1a3a35 100%)}
+  .hero-bg-text{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:22vw;color:rgba(0,191,166,.04);letter-spacing:10px;user-select:none;white-space:nowrap;animation:drift 20s linear infinite}
+  @keyframes drift{0%{transform:translateX(0)}100%{transform:translateX(-30%)}}
+  .hero-circle{position:absolute;border-radius:50%;border:1px solid rgba(0,191,166,.15)}
+  .c1{width:500px;height:500px;top:-100px;right:-100px;animation:pulse 6s ease-in-out infinite}
+  .c2{width:300px;height:300px;bottom:-50px;left:-50px;animation:pulse 8s ease-in-out infinite reverse}
+  .c3{width:200px;height:200px;top:50%;left:10%;animation:pulse 5s ease-in-out infinite 2s}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(1.1);opacity:.6}}
+  .hero-content{position:relative;text-align:center;padding:2rem;max-width:900px}
+  .hero-badge{display:inline-block;background:rgba(0,191,166,.15);border:1px solid var(--turquoise);color:var(--turquoise);padding:.4rem 1.2rem;border-radius:50px;font-size:.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeUp .8s ease forwards}
+  .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,12vw,9rem);line-height:.95;margin-bottom:1rem;animation:fadeUp .8s ease .2s both}
+  .hero-title .accent{color:var(--turquoise);display:block}
+  .hero-sub{font-size:clamp(.9rem,2vw,1.1rem);color:var(--creme2);font-weight:300;line-height:1.7;max-width:550px;margin:0 auto 2.5rem;animation:fadeUp .8s ease .4s both}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s ease .6s both}
+  .btn-primary{background:var(--turquoise);color:var(--marron);padding:.9rem 2.2rem;border-radius:50px;font-weight:700;font-size:.9rem;letter-spacing:1px;text-decoration:none;transition:all .3s}
+  .btn-primary:hover{background:var(--turquoise2);transform:translateY(-3px)}
+  .btn-outline{border:1.5px solid var(--creme2);color:var(--creme);padding:.9rem 2.2rem;border-radius:50px;font-weight:600;font-size:.9rem;letter-spacing:1px;text-decoration:none;transition:all .3s}
+  .btn-outline:hover{border-color:var(--turquoise);color:var(--turquoise);transform:translateY(-3px)}
+  .hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.5;animation:bounce 2s infinite}
+  .hero-scroll span{font-size:.7rem;letter-spacing:3px;text-transform:uppercase}
+  .scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--turquoise),transparent)}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+  /* STATS */
+  #stats{padding:4rem 5%;background:var(--marron2);border-top:1px solid rgba(0,191,166,.2);border-bottom:1px solid rgba(0,191,166,.2)}
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;text-align:center}
+  .stat-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--turquoise);line-height:1}
+  .stat-label{font-size:.8rem;color:var(--creme2);letter-spacing:2px;text-transform:uppercase;margin-top:.3rem}
+
+  /* CONCEPT */
+  #concept{padding:6rem 5%}
+  .section-tag{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--turquoise);font-weight:600;margin-bottom:1rem}
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1;margin-bottom:1.5rem}
+  .section-title .accent{color:var(--turquoise)}
+  .concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .concept-text p{color:var(--creme2);line-height:1.8;font-weight:300;font-size:1rem;margin-bottom:1.5rem}
+  .concept-features{display:flex;flex-direction:column;gap:.8rem;margin-top:2rem}
+  .feature{display:flex;align-items:center;gap:1rem;padding:.8rem 1.2rem;background:rgba(0,191,166,.08);border:1px solid rgba(0,191,166,.15);border-radius:12px;transition:all .3s}
+  .feature:hover{background:rgba(0,191,166,.15);transform:translateX(8px)}
+  .feat-icon{width:36px;height:36px;background:var(--turquoise);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+  .feat-text{font-size:.9rem;color:var(--creme);font-weight:500}
+  .concept-visual{position:relative}
+  .visual-card{background:linear-gradient(135deg,var(--marron2),#1a3a35);border:1px solid rgba(0,191,166,.2);border-radius:24px;padding:3rem 2rem;text-align:center;position:relative;overflow:hidden}
+  .visual-card::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(0,191,166,.08) 0%,transparent 60%)}
+  .big-icon{font-size:6rem;margin-bottom:1.5rem;display:block;animation:spin 20s linear infinite}
+  @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+  .visual-card h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--turquoise);letter-spacing:3px}
+  .visual-card p{color:var(--creme2);font-size:.9rem;margin-top:.5rem}
+
+  /* COURS */
+  #cours{padding:6rem 5%;background:var(--marron2)}
+  .cours-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+  .cours-card{background:var(--marron);border:1px solid rgba(0,191,166,.15);border-radius:20px;overflow:hidden;transition:all .4s}
+  .cours-card:hover{transform:translateY(-8px);border-color:var(--turquoise);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .cours-header{padding:1.5rem;border-bottom:1px solid rgba(0,191,166,.1)}
+  .cours-day{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--turquoise);font-weight:600}
+  .cours-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;margin:.3rem 0;letter-spacing:2px}
+  .cours-body{padding:1.5rem}
+  .cours-info{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+  .tag{background:rgba(0,191,166,.12);color:var(--turquoise);padding:.3rem .8rem;border-radius:50px;font-size:.75rem;font-weight:600;letter-spacing:1px}
+  .tag.level{background:rgba(107,63,42,.3);color:var(--creme2)}
+  .cours-desc{font-size:.85rem;color:var(--creme2);line-height:1.6;margin-bottom:1.2rem}
+  .cours-spots{display:flex;justify-content:space-between;align-items:center}
+  .spots-bar{flex:1;height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin:0 .8rem;overflow:hidden}
+  .spots-fill{height:100%;background:var(--turquoise);border-radius:2px}
+  .spots-text{font-size:.75rem;color:var(--creme2)}
+
+  /* GALERIE */
+  #galerie{padding:6rem 5%}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto;gap:1rem;margin-top:3rem}
+  .gal-item{border-radius:16px;overflow:hidden;background:var(--marron2);border:1px solid rgba(0,191,166,.1);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;transition:all .4s;cursor:pointer}
+  .gal-item:hover{transform:scale(1.03);border-color:var(--turquoise)}
+  .gal-item.large{grid-column:span 2;aspect-ratio:16/7}
+  .gal-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(44,24,16,.8),transparent);display:flex;align-items:flex-end;padding:1rem;opacity:0;transition:opacity .3s}
+  .gal-item:hover .gal-overlay{opacity:1}
+  .gal-overlay span{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--turquoise)}
+
+  /* INSCRIPTION */
+  #inscription{padding:6rem 5%;background:var(--marron2)}
+  .inscription-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+  .form-group{margin-bottom:1.2rem}
+  .form-group label{display:block;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--turquoise);margin-bottom:.5rem;font-weight:600}
+  .form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(0,191,166,.2);border-radius:10px;padding:.85rem 1rem;color:var(--creme);font-family:'Poppins',sans-serif;font-size:.9rem;outline:none;transition:border .3s}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--turquoise)}
+  .form-group select option{background:var(--marron2);color:var(--creme)}
+  .form-group textarea{resize:vertical;min-height:100px}
+  .btn-submit{width:100%;background:var(--turquoise);color:var(--marron);border:none;padding:1rem;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;margin-top:.5rem}
+  .btn-submit:hover{background:var(--turquoise2);transform:translateY(-2px)}
+  .tarifs{display:flex;flex-direction:column;gap:1rem}
+  .tarif-card{background:var(--marron);border:1px solid rgba(0,191,166,.15);border-radius:16px;padding:1.5rem;transition:all .3s;position:relative;overflow:hidden}
+  .tarif-card.featured{border-color:var(--turquoise)}
+  .tarif-card.featured::before{content:'Populaire';position:absolute;top:1rem;right:1rem;background:var(--turquoise);color:var(--marron);padding:.2rem .7rem;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:1px}
+  .tarif-name{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--creme2);margin-bottom:.5rem}
+  .tarif-price{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--turquoise);line-height:1}
+  .tarif-price span{font-size:1rem;font-family:'Poppins',sans-serif;color:var(--creme2);font-weight:300}
+  .tarif-desc{font-size:.82rem;color:var(--creme2);margin-top:.5rem;line-height:1.5}
+
+  /* FOOTER */
+  footer{background:var(--marron);border-top:1px solid rgba(0,191,166,.15);padding:3rem 5%;text-align:center}
+  .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:4px;color:var(--turquoise);margin-bottom:.5rem}
+  .footer-logo span{color:var(--creme)}
+  .footer-tagline{font-size:.85rem;color:var(--creme2);letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem}
+  .footer-links{display:flex;gap:2rem;justify-content:center;margin-bottom:2rem;flex-wrap:wrap}
+  .footer-links a{color:var(--creme2);text-decoration:none;font-size:.85rem;transition:color .3s}
+  .footer-links a:hover{color:var(--turquoise)}
+  .footer-copy{font-size:.75rem;color:rgba(232,213,192,.4)}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .concept-grid,.inscription-grid{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:1fr 1fr}
+    .gal-item.large{grid-column:span 2}
+    .nav-links{display:none}
+  }
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(40px);transition:all .7s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="logo">SO'<span>COUNTRY</span></div>
+  <ul class="nav-links">
+    <li><a href="#concept">Concept</a></li>
+    <li><a href="#cours">Cours</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#inscription">Tarifs</a></li>
+  </ul>
+  <a href="#inscription" class="nav-cta">S'inscrire</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">FIT&FUN FIT&FUN FIT&FUN FIT&FUN</div>
+  <div class="hero-circle c1"></div>
+  <div class="hero-circle c2"></div>
+  <div class="hero-circle c3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🤠 Nouveau concept de danse</div>
+    <h1 class="hero-title">
+      SO'COUNTRY
+      <span class="accent">FIT&FUN</span>
+    </h1>
+    <p class="hero-sub">La danse country réinventée en version dynamique et énergique. Bougez, dansez, vibrez — rejoignez la communauté So'Country !</p>
+    <div class="hero-btns">
+      <a href="#inscription" class="btn-primary">Rejoindre l'association</a>
+      <a href="#concept" class="btn-outline">Découvrir le concept</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div><div class="stat-num">+120</div><div class="stat-label">Membres actifs</div></div>
+    <div><div class="stat-num">8</div><div class="stat-label">Cours par semaine</div></div>
+    <div><div class="stat-num">3</div><div class="stat-label">Niveaux de pratique</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Plaisir garanti</div></div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section id="concept">
+  <div class="concept-grid reveal">
+    <div class="concept-text">
+      <div class="section-tag">Notre concept</div>
+      <h2 class="section-title">LA COUNTRY<br><span class="accent">AUTREMENT</span></h2>
+      <p>So'Country Fit&Fun, c'est une approche nouvelle et dynamique de la danse country traditionnelle. Nous avons réinventé les codes pour créer une expérience unique, accessible à tous, alliant fitness et plaisir de danser.</p>
+      <p>Que vous soyez débutant ou danseur confirmé, nos cours sont conçus pour vous faire bouger, transpirer et sourire — tout en apprenant des chorégraphies country modernes et rythmées.</p>
+      <div class="concept-features">
+        <div class="feature"><div class="feat-icon">🎵</div><div class="feat-text">Musique country moderne & énergique</div></div>
+        <div class="feature"><div class="feat-icon">💪</div><div class="feat-text">Cardio & renforcement musculaire</div></div>
+        <div class="feature"><div class="feat-icon">🤝</div><div class="feat-text">Ambiance conviviale & bienveillante</div></div>
+        <div class="feature"><div class="feat-icon">🏆</div><div class="feat-text">Stages & événements toute l'année</div></div>
+      </div>
+    </div>
+    <div class="concept-visual">
+      <div class="visual-card">
+        <span class="big-icon">🤠</span>
+        <h3>FIT & FUN</h3>
+        <p>Le meilleur des deux mondes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURS -->
+<section id="cours">
+  <div class="reveal">
+    <div class="section-tag">Programme</div>
+    <h2 class="section-title">NOS <span class="accent">COURS</span></h2>
+  </div>
+  <div class="cours-grid reveal">
+    <div class="cours-card">
+      <div class="cours-header">
+        <div class="cours-day">Lundi</div>
+        <div class="cours-name">FIT & FUN DÉBUTANTS</div>
+      </div>
+      <div class="cours-body">
+        <div class="cours-info">
+          <span class="tag">18h30 — 19h45</span>
+          <span class="tag level">Débutant</span>
+        </div>
+        <p class="cours-desc">Découvrez la danse country Fit&Fun dans une ambiance détendue. Chorégraphies simples et progressives, idéales pour commencer l'aventure.</p>
+        <div class="cours-spots">
+          <span class="spots-text">18/20</span>
+          <div class="spots-bar"><div class="spots-fill" style="width:90%"></div></div>
+          <span class="spots-text">Presque complet</span>
+        </div>
+      </div>
+    </div>
+    <div class="cours-card">
+      <div class="cours-header">
+        <div class="cours-day">Mercredi</div>
+        <div class="cours-name">INTERMÉDIAIRE</div>
+      </div>
+      <div class="cours-body">
+        <div class="cours-info">
+          <span class="tag">19h00 — 20h30</span>
+          <span class="tag level">Intermédiaire</span>
+        </div>
+        <p class="cours-desc">Montez en puissance avec des enchaînements plus complexes. Travail du rythme, de la posture et des transitions country dynamiques.</p>
+        <div class="cours-spots">
+          <span class="spots-text">12/20</span>
+          <div class="spots-bar"><div class="spots-fill" style="width:60%"></div></div>
+          <span class="spots-text">Places dispo</span>
+        </div>
+      </div>
+    </div>
+    <div class="cours-card">
+      <div class="cours-header">
+        <div class="cours-day">Vendredi</div>
+        <div class="cours-name">AVANCÉ & SHOW</div>
+      </div>
+      <div class="cours-body">
+        <div class="cours-info">
+          <span class="tag">20h00 — 21h30</span>
+          <span class="tag level">Avancé</span>
+        </div>
+        <p class="cours-desc">Préparez-vous pour les scènes et competitions. Chorégraphies show, synchronisation et performance au programme de cette session d'exception.</p>
+        <div class="cours-spots">
+          <span class="spots-text">8/15</span>
+          <div class="spots-bar"><div class="spots-fill" style="width:53%"></div></div>
+          <span class="spots-text">Places dispo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="reveal">
+    <div class="section-tag">Nos moments</div>
+    <h2 class="section-title">LA <span class="accent">GALERIE</span></h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gal-item large" style="background:linear-gradient(135deg,#1a3a35,var(--marron2))">
+      🎉
+      <div class="gal-overlay"><span>Soirée Annuelle 2024</span></div>
+    </div>
+    <div class="gal-item" style="background:linear-gradient(135deg,var(--marron3),#1a3a35)">
+      💃
+      <div class="gal-overlay"><span>Cours Débutants</span></div>
+    </div>
+    <div class="gal-item" style="background:linear-gradient(135deg,#1a3a35,var(--marron))">
+      🏆
+      <div class="gal-overlay"><span>Compétition Régionale</span></div>
+    </div>
+    <div class="gal-item" style="background:linear-gradient(135deg,var(--marron2),#0d2e29)">
+      🎵
+      <div class="gal-overlay"><span>Show Avancé</span></div>
+    </div>
+    <div class="gal-item large" style="background:linear-gradient(135deg,#0d2e29,var(--marron3))">
+      🤠
+      <div class="gal-overlay"><span>Stage Été 2024</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSCRIPTION & TARIFS -->
+<section id="inscription">
+  <div class="reveal">
+    <div class="section-tag">Rejoignez-nous</div>
+    <h2 class="section-title">TARIFS & <span class="accent">INSCRIPTION</span></h2>
+  </div>
+  <div class="inscription-grid reveal">
+    <div>
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;margin-bottom:1.5rem;color:var(--creme)">FORMULAIRE D'INSCRIPTION</h3>
+      <div class="form-group">
+        <label>Prénom & Nom</label>
+        <input type="text" placeholder="Jean Dupont">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="jean@email.com">
+      </div>
+      <div class="form-group">
+        <label>Niveau</label>
+        <select>
+          <option>Débutant — je découvre</option>
+          <option>Intermédiaire — j'ai déjà dansé</option>
+          <option>Avancé — je veux performer</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Cours souhaité</label>
+        <select>
+          <option>Lundi 18h30 — Débutants</option>
+          <option>Mercredi 19h00 — Intermédiaire</option>
+          <option>Vendredi 20h00 — Avancé & Show</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (optionnel)</label>
+        <textarea placeholder="Questions, remarques..."></textarea>
+      </div>
+      <button class="btn-submit">Envoyer ma demande</button>
+    </div>
+    <div>
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;margin-bottom:1.5rem;color:var(--creme)">NOS FORMULES</h3>
+      <div class="tarifs">
+        <div class="tarif-card">
+          <div class="tarif-name">Découverte</div>
+          <div class="tarif-price">Gratuit <span>/ 1er cours</span></div>
+          <div class="tarif-desc">Venez essayer sans engagement. Cours d'essai offert sur n'importe quelle session.</div>
+        </div>
+        <div class="tarif-card featured">
+          <div class="tarif-name">Saison complète</div>
+          <div class="tarif-price">130€ <span>/ an</span></div>
+          <div class="tarif-desc">Accès à tous les cours, stages inclus, événements association, carte membre So'Country.</div>
+        </div>
+        <div class="tarif-card">
+          <div class="tarif-name">Carnet 10 cours</div>
+          <div class="tarif-price">70€ <span>/ carnet</span></div>
+          <div class="tarif-desc">Idéal pour les emplois du temps chargés. Valable 1 an, sur tous les créneaux.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SO'<span>COUNTRY</span></div>
+  <div class="footer-tagline">Fit & Fun — Dansez autrement</div>
+  <div class="footer-links">
+    <a href="#concept">Concept</a>
+    <a href="#cours">Cours</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#inscription">Inscription</a>
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+  </div>
+  <div class="footer-copy">© 2025 So'Country — Association Loi 1901</div>
+</footer>
+
+<script>
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i * 120);
+    }
+  });
+}, {threshold: 0.1});
+reveals.forEach(r => obs.observe(r));
+
+document.querySelector('.btn-submit').addEventListener('click', function(){
+  this.textContent = '✅ Demande envoyée !';
+  this.style.background = '#00D4B8';
+  setTimeout(() => {
+    this.textContent = 'Envoyer ma demande';
+    this.style.background = '';
+  }, 3000);
+});
+</script>
+</body>
+</html>
